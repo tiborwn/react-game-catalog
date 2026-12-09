@@ -1,18 +1,27 @@
 import SearchBar from "./SearchBar.jsx";
 import GameCard from "./GameCard.jsx";
+import { useState } from "react";
 
 function GameCatalog({ games }) {
-  // TODO: dodać stan wyszukiwarki (useState)
-  // TODO: przekazać searchText i onSearchChange do SearchBar
-  // TODO: wyfiltrować gry po tytule (filter)
-  // TODO: wyświetlić wszystkie gry zamiast jednej (map)
+  const [filteredGames, setFilteredGames] = useState(games);
 
+  const onSearchChange = (event) => {
+    const searchTerm = event.target.value.toLowerCase();
+
+    const results = games.filter((game) =>
+      game.title.toLowerCase().includes(searchTerm)
+    );
+
+    setFilteredGames(results);
+  };
   return (
     <div className="game-catalog">
-      <SearchBar />
-      <div className="row game-list">
-        <div className="col-12 col-md-6 col-lg-4">
-          <GameCard game={games[0]} />
+      <SearchBar onSearchChange={onSearchChange}/>
+      <div className="container">
+        <div className="row">
+          {filteredGames.map((value, index) => (
+            <GameCard game={value} className="" />
+          ))}
         </div>
       </div>
     </div>

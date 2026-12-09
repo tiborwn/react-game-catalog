@@ -1,12 +1,23 @@
+import { useState } from "react";
+
 function GameCard({ game }) {
-  // TODO: wyświetlić obraz, gatunek, rok, cenę i opis gry
+  const [extended, setExtended] = useState(false)
 
   return (
-    <div className="card game-card">
-      <div className="card-body">
-        <h5 className="card-title game-card-title">{game.title}</h5>
-        <button className="btn btn-primary">Szczegóły</button>
-      </div>
+    <div className="col position-relative" onMouseEnter={() => setExtended(true)} onMouseLeave={() => setExtended(false)}>
+      <img src={game.image} alt={game.title} className="card-image"/>
+      
+      <h5 className="card-title">{game.title}</h5>
+      <h5 className="card-price">{game.price} zł</h5>
+
+      {extended &&  
+        <div className="extended-overlay position-absolute top-0 right-100">
+          <h5 className="extended-card-title">{game.title}</h5>
+          <h5 className="extended-card-year">Wydano: {game.year}</h5>
+          <h5 className="extended-card-genre">{game.genre}</h5>
+          <h5 className="extended-card-description">{game.description}</h5>
+        </div>
+      }
     </div>
   );
 }
