@@ -18,6 +18,7 @@ h5{
 
 img{
   border-radius: 20px;
+  transition: padding 0.2s ease;
 }
 
 .search-bar {
@@ -48,33 +49,56 @@ input:focus {
   width: 300px;
 }
 
+.extended-image {
+  padding: 15px;
+  border-radius: 35px;
+}
+
+.extended-card-background {
+  background-color: #252528;
+  border-bottom-left-radius: 20px;
+  border-top-left-radius: 20px;
+}
+
+.card-title-extended-none {
+  display: none;
+}
+
+.card-price-extended-none {
+  display: none;
+}
+
 .extended-overlay {
   position: absolute;
-  top: 20px;
-  left: calc(100% + 14px);
-  width: 320px;
+  top: 0;
+  height: 100%;
+  left: calc(100%);
+  width: 300px;
   padding: 18px;
   background-color: #252528;
-  border-radius: 20px;
-  box-shadow: 0 8px 30px rgb(0 0 0 / 0.6);
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
   z-index: 10;
   animation: fade-in 0.2s ease;
 }
 
 .game-row {
   display: grid;
-  grid-template-columns: repeat(3, 300px);
+  grid-template-columns: repeat(4, 300px);
   justify-content: space-between;
 }
 
-.game-row > .game-card:nth-child(3) .extended-overlay {
+.game-row > .game-card:nth-child(n + 3) .extended-overlay {
   left: auto;
-  right: calc(100% + 14px);
+  right: 100%;
+  border-radius: 20px 0 0 20px;
 }
 
-.game-row > .game-card:nth-child(3) .extended-overlay::before {
-  left: auto;
-  right: -7px;
+.game-row > .game-card.extended-card-background:nth-child(n + 3) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
 }
 
 .extended-card-year {
@@ -102,7 +126,7 @@ input:focus {
 }
 
 @keyframes fade-in {
-  from { opacity: 0; transform: translateY(4px); }
+  from { opacity: 0; transform: translateY(0px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
