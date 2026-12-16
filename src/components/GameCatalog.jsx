@@ -12,8 +12,8 @@ function GameCatalog({ games }) {
   );
 
   const gameRows = [];
-  for (let i = 0; i < results.length; i += 3) {
-    gameRows.push(results.slice(i, i + 3));
+  for (let i = 0; i < results.length; i += 4) {
+    gameRows.push(results.slice(i, i + 4));
   }
 
   function onFilterClick(genre) {
@@ -23,7 +23,7 @@ function GameCatalog({ games }) {
   return (
     <div className="game-catalog">
       <div className="d-flex w-100 h-25 align-items-center mb-4 mt-4 gap-3">
-        <h1>Produkty</h1>
+        <h1>Katalog</h1>
         <SearchBar onSearchChange={(e) => setSearchTerm(e.target.value)} />
       </div>
       

@@ -4,11 +4,11 @@ function GameCard({ game }) {
   const [extended, setExtended] = useState(false)
 
   return (
-    <div className="game-card" onMouseEnter={() => setExtended(true)} onMouseLeave={() => setExtended(false)}>
-      <img src={game.image} alt={game.title} className="card-image" height={400} width={300}/>
+    <div className={extended ? "game-card extended-card-background" : "game-card"} onMouseEnter={() => setExtended(true)} onMouseLeave={() => setExtended(false)}>
+      <img src={game.image} alt={game.title} className={extended ? "extended-image" : "card-image"} height={400} width={300}/>
       
-      <h5 className="card-title">{game.title}</h5>
-      <h5 className="card-price">{game.price <= 0 ? "Za darmo" : `${game.price} zł`}</h5>
+      <h5 className={extended ? "card-title-extended-none" : "card-title"}>{game.title}</h5>
+      <h5 className={extended ? "card-price-extended-none" : "card-price"}>{game.price <= 0 ? "Za darmo" : `${game.price} zł`}</h5>
 
       {extended &&  
         <div className="extended-overlay">
