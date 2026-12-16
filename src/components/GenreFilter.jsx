@@ -9,7 +9,7 @@ function GenreFilter({ games, selectedGenre, onFilterClick }) {
         <div className="search-bar">
         <button
             onClick={() => onFilterClick("")}
-            className={selectedGenre === "" ? "bg-primary" : ""}
+            className={selectedGenre === "" ? "active" : ""}
         >
             Wszystkie
         </button>
@@ -18,7 +18,7 @@ function GenreFilter({ games, selectedGenre, onFilterClick }) {
             <button
             key={genre}
             onClick={() => onFilterClick(genre)}
-            className={selectedGenre === genre ? "bg-primary" : ""}
+            className={selectedGenre === genre ? "active" : ""}
             >
             {genre}
             </button>
