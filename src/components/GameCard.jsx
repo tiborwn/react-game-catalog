@@ -16,7 +16,6 @@ function GameCard({ game }) {
           <h5 className="extended-card-year">Wydano: {game.year}</h5>
           <span className="tag">{game.genre}</span>
           <h5 className="extended-card-description">{game.description}</h5>
-
         </div>
       }
     </div>

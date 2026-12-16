@@ -18,9 +18,9 @@ function GameCatalog({ games }) {
     <div className="game-catalog">
       <div className="d-flex w-100 h-25 align-items-center mb-4 mt-4 gap-3">
         <h1>Produkty</h1>
-      <SearchBar onSearchChange={(e) => setSearchTerm(e.target.value)} />
-
+        <SearchBar onSearchChange={(e) => setSearchTerm(e.target.value)} />
       </div>
+
       <div className="container">
         {gameRows.map((gameRow, index) => (
           <div className="game-row mb-4" key={index}>
