@@ -1,17 +1,23 @@
 import SearchBar from "./SearchBar.jsx";
 import GameCard from "./GameCard.jsx";
 import { useState } from "react";
+import GenreFilter from "./GenreFilter.jsx";
 
 function GameCatalog({ games }) {
   const [searchTerm, setSearchTerm] = useState("");
+  const [selectedGenre, setSelectedGenre] = useState("")
 
-  const results = games.filter((game) =>
-    game.title.toLowerCase().includes(searchTerm.toLowerCase())
+  const results = games.filter((game) => 
+    game.title.toLowerCase().includes(searchTerm.toLowerCase()) && (selectedGenre === "" || game.genre === selectedGenre)
   );
 
   const gameRows = [];
   for (let i = 0; i < results.length; i += 3) {
     gameRows.push(results.slice(i, i + 3));
+  }
+
+  function onFilterClick(genre) {
+    setSelectedGenre(genre)
   }
 
   return (
@@ -20,6 +26,8 @@ function GameCatalog({ games }) {
         <h1>Produkty</h1>
         <SearchBar onSearchChange={(e) => setSearchTerm(e.target.value)} />
       </div>
+      
+      <GenreFilter games={games} selectedGenre={ selectedGenre } onFilterClick={onFilterClick}/>
 
       <div className="container">
         {gameRows.map((gameRow, index) => (
