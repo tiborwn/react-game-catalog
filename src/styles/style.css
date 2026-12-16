@@ -26,6 +26,12 @@ img{
   align-items: center;
 }
 
+.genre-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
 input {
   box-sizing: border-box;
   background-color: #252528;
@@ -46,7 +52,13 @@ input:focus {
 
 .game-card {
   position: relative;
-  width: 300px;
+  width: 100%;
+}
+
+.game-card img {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
 }
 
 .extended-image {
@@ -73,7 +85,7 @@ input:focus {
   top: 0;
   height: 100%;
   left: calc(100%);
-  width: 300px;
+  width: 100%;
   padding: 18px;
   background-color: #252528;
   border-top-right-radius: 20px;
@@ -84,21 +96,23 @@ input:focus {
 
 .game-row {
   display: grid;
-  grid-template-columns: repeat(4, 300px);
-  justify-content: space-between;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
 }
 
-.game-row > .game-card:nth-child(n + 3) .extended-overlay {
-  left: auto;
-  right: 100%;
-  border-radius: 20px 0 0 20px;
-}
+@media (min-width: 992px) {
+  .game-row > .game-card:nth-child(n + 3) .extended-overlay {
+    left: auto;
+    right: 100%;
+    border-radius: 20px 0 0 20px;
+  }
 
-.game-row > .game-card.extended-card-background:nth-child(n + 3) {
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
-  border-top-right-radius: 20px;
-  border-bottom-right-radius: 20px;
+  .game-row > .game-card.extended-card-background:nth-child(n + 3) {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+  }
 }
 
 .extended-card-year {
@@ -170,4 +184,91 @@ button:hover.active{
 button:hover{
   background-color: #404044;
   cursor: pointer;
+}
+
+@media (max-width: 991px) {
+  .game-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .extended-card-background {
+    background-color: transparent;
+  }
+  .extended-image {
+    padding: 0;
+    border-radius: 20px;
+  }
+  .card-title-extended-none {
+    display: block;
+    font-weight: 400;
+    margin-top: 10px;
+    margin-bottom: 1px;
+  }
+  .card-price-extended-none {
+    display: block;
+    color: #abb1b8;
+  }
+}
+
+@media (max-width: 768px) {
+  .game-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .search-bar {
+    flex: 1;
+  }
+  input,
+  input:focus {
+    width: 100%;
+  }
+
+  .genre-filter {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .genre-filter button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+@media (hover: none) {
+  .extended-card-background {
+    background-color: transparent;
+  }
+  .extended-image {
+    padding: 0;
+    border-radius: 20px;
+  }
+  .card-title-extended-none {
+    display: block;
+    font-weight: 400;
+    margin-top: 10px;
+    margin-bottom: 1px;
+  }
+  .card-price-extended-none {
+    display: block;
+    color: #abb1b8;
+  }
+}
+
+@media (max-width: 991px), (hover: none) {
+  .extended-overlay {
+    position: fixed;
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: auto;
+    max-height: 70vh;
+    overflow-y: auto;
+    padding: 24px 20px 32px;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -10px 40px rgb(0 0 0 / 0.6);
+    z-index: 100;
+    animation: fade-in 0.25s ease;
+  }
 }
