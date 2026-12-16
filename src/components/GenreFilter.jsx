@@ -6,7 +6,7 @@ function GenreFilter({ games, selectedGenre, onFilterClick }) {
     console.log(selectedGenre)
 
     return (
-        <div className="search-bar">
+        <div className="genre-filter">
         <button
             onClick={() => onFilterClick("")}
             className={selectedGenre === "" ? "active" : ""}
