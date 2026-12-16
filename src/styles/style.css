@@ -1,6 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&display=swap');
+
 .app-title {
   margin: 24px 0;
   text-align: center;
 }
 
-/* TODO: dodać style pozostałych klas (lista w README.md) */
+body{
+  background-color: #101015;
+  color: #ededed;
+  font-family: 'Geist', sans-serif;
+  font-weight: 100;
+}
+h5{
+  font-weight: 300;
+}
+img{
+  border-radius: 20px;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+}
+
+input {
+  box-sizing: border-box;
+  background-color: #252528;
+  width: 260px;
+  margin: 0;
+  border: none;
+  padding: 10px 10px 10px 17px;
+  border-radius: 999px;
+  color: #c2c2c3;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+input:focus {
+  width: 400px;
+  background-color: #404044;
+  outline: none;
+}
+
+.game-card {
+  position: relative;
+  width: 300px;
+}
+
+.extended-overlay {
+  position: absolute;
+  top: 20px;
+  left: calc(100% + 14px);
+  width: 320px;
+  padding: 18px;
+  background-color: #252528;
+  border-radius: 8px;
+  box-shadow: 0 8px 30px rgb(0 0 0 / 0.6);
+  z-index: 10;
+  animation: fade-in 0.2s ease;
+}
+.game-row {
+  display: grid;
+  grid-template-columns: repeat(3, 300px);
+  justify-content: space-between;
+}
+
+
+.game-row > .game-card:nth-child(3) .extended-overlay {
+  left: auto;
+  right: calc(100% + 14px);
+}
+
+.game-row > .game-card:nth-child(3) .extended-overlay::before {
+  left: auto;
+  right: -7px;
+}
+
+.extended-card-year {
+  font-size: 1rem;
+  color: #b8c0c8;
+}
+
+.extended-description {
+  font-weight: 300;
+}
+
+.extended-label {
+  margin-bottom: 6px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #a9b8c9;
+  color: #1b2430;
+  font-size: 0.85rem;
+  font-weight: 400;
+  margin-bottom: 6px;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.card-title{
+  font-weight: 400;
+  margin-top: 10px;
+  margin-bottom: 1px;
+}
+.card-price{
+  color: #abb1b8;
+}
+.extended-card-title{
+  font-weight: 400;
+  font-size: 1.5rem;
+  margin-bottom: 1px;
+}
+

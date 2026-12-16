@@ -6,9 +6,6 @@ function App() {
 
   return (
     <div className="container">
-      <header className="app-header">
-        <h1 className="app-title">Game Catalog</h1>
-      </header>
       <GameCatalog games={games} />
     </div>
   );
